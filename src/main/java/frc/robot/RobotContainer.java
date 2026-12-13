@@ -143,11 +143,11 @@ public class RobotContainer {
         // turret.setDefaultCommand (
         //     new GoToAzimuth(drivetrain::getPose, UniverseConstants.redGoalPose.toPose2d(), turret)
         // );
-
+/* Disabled for TPL testing
         turret.setDefaultCommand (
             turret.autoAim()
         );
-
+*/
         // driver commands
 
         // driver.rightTrigger().whileTrue(
@@ -159,6 +159,7 @@ public class RobotContainer {
             new ShootAndIndex(dyerotor, turret)
         );
 
+/* Disabled for TPL
         driver.rightTrigger().whileTrue(
             turret.shootCommand()
         ).onTrue(
@@ -174,7 +175,7 @@ public class RobotContainer {
                   speedCutoff = UniverseConstants.ROBOT_SPEED;
                 })
         );
-        
+*/        
         driver.leftTrigger().whileTrue(
             new ExtendAndRunIntake(intake, 0.9)
         );
@@ -243,8 +244,13 @@ public class RobotContainer {
             turret.turnHood(-0.1).finallyDo(() -> turret.hood(0))
         );
 
+/* For TPL
         operator.leftTrigger().whileTrue(
             new InstantCommand(() -> intake.resetExtendDown())
+        );
+*/
+        operator.leftTrigger().whileTrue(
+            turret.turnHood(0.1).finallyDo(() -> turret.hood(0))
         );
 
         operator.leftBumper().whileTrue(
@@ -287,12 +293,12 @@ public class RobotContainer {
             new InstantCommand(() -> turret.azimuthTuningRight())
         );
 
-        operator.leftTrigger().onTrue(
+        operator.rightBumper().onTrue(
             new InstantCommand(() -> turret.resetAzimuthTuning())
         );
 
         drivetrain.registerTelemetry(logger::telemeterize);
-        turret.setDefaultCommand(turret.autoAim());
+//        turret.setDefaultCommand(turret.autoAim()); Disabled for TPL
     }
 
     private Command buildAuto(String trajectoryName) {
