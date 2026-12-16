@@ -24,7 +24,7 @@ public class ShootAndIndex extends Command {
   public void execute() {
     //turret.setHoodAngle(35);
 //    turret.setAzimuth(0);
-    turret.spinFlywheels(0.4); // Added for TPL
+    turret.spinFlywheels(0.5); // Added for TPL
     if (timer.hasElapsed(0.3)) {
       dyerotor.spinWheel(0.9);
     }
@@ -37,7 +37,7 @@ public class ShootAndIndex extends Command {
   public void end(boolean interrupted) {
     dyerotor.spinWheel(0);
     dyerotor.spinDye(0);
-    // turret.spinFlywheels(0);
+    turret.spinFlywheels(0); // Added for TPL
     // turret.setHoodAngle(0);
     timer.stop();
     timer.reset();
